@@ -2,6 +2,7 @@
 """Build akathist/dictionary/dictionary.md, forms-index.tsv and dictionary.typ (+ .pdf if the `typst` binary is
 available) from akathist/dictionary/dictionary.psv, and verify that every word-form in the Church Slavonic
 source text is covered by exactly one entry (except for the intentional homonyms listed in HOMONYMS).
+Then runs tools/build_reader.py, which makes akathist/reader/ (the text with each section's vocabulary).
 
 Usage: python3 tools/build.py [--paper a5|a4|...] [--no-pdf]"""
 import argparse, collections, datetime, re, shutil, subprocess, sys
@@ -265,10 +266,13 @@ def main():
     build_typ(entries, attested, args.paper, args.columns or columns, args.size or size)
     if not args.no_pdf:
         compile_pdf()
+    # the reader (the text with each section's vocabulary) is made from the same dictionary: rebuild it too
+    sys.stdout.flush()
+    reader = subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_reader.py')] + (['--no-pdf'] if args.no_pdf else []))
     covered = sum(c for w, c in attested.items() if w in claimed)
     print(f'{len(entries)} entries; {len(attested)} forms; token coverage {covered}/{sum(attested.values())}; '
           f'{len(errors) + len(problems)} problems')
-    sys.exit(1 if errors or problems else 0)
+    sys.exit(1 if errors or problems or reader.returncode else 0)
 
 
 if __name__ == '__main__':

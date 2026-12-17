@@ -30,7 +30,9 @@ Source: https://azbyka.ru/molitvoslov/akafist-presvjatoj-bogorodice-pred-ikonoj-
 | `akathist/dictionary/dictionary.md` | The same, generated as readable Markdown, alphabetical, with occurrence counts per form. |
 | `akathist/dictionary/forms-index.tsv` | Every word-form of the text (1070) → its lemma, so a form met while translating can be looked up directly. |
 | `akathist/dictionary/dictionary.typ`, `dictionary.pdf` | The same in a conventional printed-dictionary layout (Typst source and the compiled PDF): two columns on A5, run-in entries with hanging indent, guide words in the running head, letters bookmarked in the PDF outline. |
-| `tools/build.py` | Regenerates all derived files from the master and checks that every form in the source text is covered by exactly one entry: `python3 tools/build.py` (options: `--paper a4` gives three columns; `--columns`, `--size`; `--no-pdf` skips the Typst compilation). |
+| `akathist/reader/reader.typ`, `reader.pdf` | The text for reading, with no separate dictionary to consult: each kontakion, ikos and prayer starts a page and is followed by its vocabulary. That vocabulary covers every word of the section, in order of first occurrence. Each item gives the word as it stands in the text, then its headword, part of speech and the RU/EN/NL glosses. A note is printed in full where its headword first occurs; later occurrences give its page. In the PDF every word of the text links to its vocabulary item. A5, 89 pages. |
+| `tools/build.py` | Regenerates all derived files from the master, the reader included, and checks that every form in the source text is covered by exactly one entry: `python3 tools/build.py` (options: `--paper a4` gives three columns; `--columns`, `--size`; `--no-pdf` skips the Typst compilation). |
+| `tools/build_reader.py` | Makes the reader (`build.py` runs it with its defaults). It can also be run alone, with these options: `--paper a4` (three vocabulary columns, 65 pages); `--langs nl,en` (which glosses, in which order); `--notes all` (every note at every occurrence, 109 pages) or `--notes none` (76 pages); `--no-pdf`. |
 
 ### How the dictionary was made
 
