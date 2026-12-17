@@ -976,7 +976,9 @@ NEXT: (1) **Phase 3a: page furniture must not become a paragraph of A.** Two ent
   `cache/hwocr/model/best_0.9892.safetensors`. Test pages: 37/40 intact headwords (vote 29), 41/52 in all (vote
   37), agreement 30/30 right — as epoch 10. `data` now looks each review answer up in the readings its sheet was
   drawn from (readings_<model>.tsv, matched by the `a:` text), so reading the book with a later model cannot
-  change what an answer confirmed. The user is answering the sheets (001 under way) and checking the test pages. Stage 2 (PLAN.md option C, HWOCR.md § 10): extend the
+  change what an answer confirmed. The user is answering the sheets and checking the test pages. **Sheet 001 is
+  answered** (committed 2026-12-17): 11 a, 1 b, 2 typed (`Апоплеѯіа`, `Аркучи`), 1 `-` (0058-1-08); `review_answers()`
+  reads all 15. Sheets 002–034 are open. Stage 2 (PLAN.md option C, HWOCR.md § 10): extend the
   model's alphabet, train on the strict labels, *constrained reading* of every confirmed headword (the civil form
   fixes the word; the model chooses the letters). Meanwhile the user types corrections in printed letters.
   What stays open after that: the unreviewed disagreements — more rounds, or (A) aimed only at them:
